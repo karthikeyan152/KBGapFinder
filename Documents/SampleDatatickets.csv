@@ -1,0 +1,11 @@
+test_case_id,category,name,steps,expected_result
+TC001,Happy Path,Standard Fallback Run,1. Clear mock_data folder.\n2. Start server.\n3. Click 'Run Gap Analysis'.,App generates default files and processes them without errors.
+TC002,Happy Path,Custom CSV Processing,1. Upload standard 10-ticket CSV.\n2. Click 'Upload CSV'.\n3. Click 'Run Gap Analysis'.,Banner shows upload success; analysis displays accurate clusters.
+TC003,Happy Path,Complete Document Match,1. Upload CSV containing only password issues.\n2. Ensure password helper file exists in KB folder.\n3. Run analysis.,System flags cluster as a matched article with a green badge; no new draft is written.
+TC004,Edge Case,Smart Column Normalization,1. Change headers to 'Subject' and 'Details' in ticket CSV.\n2. Upload and analyze.,App handles input smoothly without crashing on a KeyError.
+TC005,Edge Case,Invalid Column Schema,1. Upload a CSV with headers named 'Name' and 'Location'.\n2. Attempt analysis.,UI catches the problem cleanly and reports a layout validation error.
+TC006,Edge Case,Blank Rows Handling,1. Add 2 blank empty rows to the bottom of your ticket CSV.\n2. Upload and analyze.,The vectorization step skips or handles empty structures without index crashes.
+TC007,Integration,Markdown File Generation,1. Verify files inside mock_data/existing_kb/.\n2. Run a gap-detected analysis.\n3. Re-verify folder.,A physical file named after the cluster topic is cleanly written to the directory.
+TC008,Integration,Sidebar Update Telemetry,1. Check homepage sidebar list.\n2. Trigger a gap file generation.\n3. Reload index dashboard page.,The new document shows up on the sidebar tracking interface dynamically.
+TC009,Error Handling,Missing API Key Variable,1. Clear local environment variable setup.\n2. Launch app.\n3. Force a gap analysis generation.,Cluster analysis maps accurately but the draft module cleanly renders an authentication warning message.
+TC010,Error Handling,Low Record Count Scaling,1. Upload a CSV with only 2 support rows.\n2. Run gap analysis.,The pipeline automatically reduces clusters to match data size constraints without math exceptions.
